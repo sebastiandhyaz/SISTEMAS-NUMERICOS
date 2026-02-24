@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Errores de Mercado</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <style>
+        .mathfont {
+            font-family: 'Cambria Math', 'STIX Math', 'Arial', sans-serif;
+            font-size: 18px;
+            letter-spacing: 1px;
+        }
+        .datos-table {
+            margin: 16px 0;
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 8px;
+        }
+        .datos-table td, .datos-table th {
+            padding: 8px 12px;
+            font-family: 'Cambria Math', 'STIX Math', 'Arial', sans-serif;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Calculadora de Errores de Mercado</h2>
+        <form id="errorForm" class="mathfont">
+            <div class="producto">
+                <label>Tomate (X):</label>
+                <input type="number" id="tomateX" required step="any">
+                <label>Tomate (Xm):</label>
+                <input type="number" id="tomateXm" required step="any">
+            </div>
+            <div class="producto">
+                <label>Papa (X):</label>
+                <input type="number" id="papaX" required step="any">
+                <label>Papa (Xm):</label>
+                <input type="number" id="papaXm" required step="any">
+            </div>
+            <div class="producto">
+                <label>Cebolla (X):</label>
+                <input type="number" id="cebollaX" required step="any">
+                <label>Cebolla (Xm):</label>
+                <input type="number" id="cebollaXm" required step="any">
+            </div>
+            <div class="metodo">
+                <label>Tipo de error:</label>
+                <select id="tipoError">
+                    <option value="absoluto">Error absoluto</option>
+                    <option value="relativo">Error relativo</option>
+                    <option value="porcentual">Error porcentual</option>
+                </select>
+            </div>
+            <button type="submit">Calcular</button>
+        </form>
+        <div id="formula" class="mathfont"></div>
+        <div id="datos" class="mathfont"></div>
+        <div id="resultados" class="mathfont"></div>
+        <div id="total" class="mathfont"></div>
+        <canvas id="graficaErrores" width="400" height="250" style="margin-top:24px;"></canvas>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
